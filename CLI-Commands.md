@@ -46,6 +46,105 @@ This command:
 - Clears the migrations table
 - Re-runs all migrations from scratch
 
+### Database Backup
+
+Backup your database:
+
+```bash
+php isekai db:backup
+```
+
+**Options:**
+
+- `--file=<filename>` - Specify custom backup filename
+- `--max=<number>` - Keep only the N most recent backups (auto-cleanup)
+- `--tables=<table1,table2,...>` - Backup specific tables only
+- `--compression=<zip|tar>` - Compress backup (ZIP or TAR.GZ format)
+- `--docker` - Use Docker Compose for database backup
+
+**Features:**
+
+- **Multi-Database Support:** MySQL, PostgreSQL, and SQLite
+- **Table-Specific Backups:** Backup only selected tables
+- **Compression:** ZIP and TAR.GZ compression support
+- **Automatic Cleanup:** Remove old backups with `--max` option
+- **Docker Integration:** Works with Docker Compose environments
+- **File Size Reporting:** Displays backup file size
+
+**Examples:**
+
+```bash
+# Basic backup (saves to database/backups/)
+php isekai db:backup
+
+# Backup with custom filename
+php isekai db:backup --file=my_backup.sql
+
+# Backup specific tables
+php isekai db:backup --tables=users,posts
+
+# Backup with ZIP compression
+php isekai db:backup --compression=zip
+
+# Backup with TAR.GZ compression
+php isekai db:backup --compression=tar
+
+# Backup and keep only 10 most recent backups
+php isekai db:backup --max=10
+
+# Backup using Docker Compose
+php isekai db:backup --docker
+
+# Combined options: backup with compression, cleanup, and Docker
+php isekai db:backup --compression=zip --max=5 --docker
+```
+
+**Backup Location:**
+
+Backups are stored in `database/backups/` directory with the format:
+```
+{database_name}_{timestamp}.sql
+```
+
+Example: `mydb_2024-01-15_143022.sql`
+
+**Compression:**
+
+When using compression, the SQL file is compressed and the original SQL file is removed:
+- `--compression=zip` creates a `.zip` file
+- `--compression=tar` creates a `.tar.gz` file
+
+**Automatic Cleanup:**
+
+The `--max` option automatically removes older backups, keeping only the specified number of most recent backups. This helps manage disk space.
+
+```bash
+# Keep only 5 most recent backups
+php isekai db:backup --max=5
+```
+
+**Docker Support:**
+
+When using `--docker`, the command connects to the database through Docker Compose. This is useful when your database is running in a container:
+
+```bash
+php isekai db:backup --docker
+```
+
+The command automatically detects whether to use `docker-compose` or `docker compose` command.
+
+**File Size Reporting:**
+
+After backup completion, the command displays the backup file size in a human-readable format (B, KB, or MB).
+
+**Example output:**
+```
+Backing up database: myapp_db
+Driver: mysql
+✓ Backup created successfully: database/backups/myapp_db_2024-01-15_143022.sql.zip
+  Size: 2.5 MB
+```
+
 ## Key Generation
 
 ### Generate Application Key
