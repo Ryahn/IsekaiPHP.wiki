@@ -495,6 +495,190 @@ class UserController extends Controller
 }
 ```
 
+## Cache Examples
+
+### Caching Database Queries
+
+```php
+public function index(Request $request): Response
+{
+    $users = cache()->remember('users:all', 3600, function() {
+        return User::all();
+    });
+
+    return $this->view('users.index', ['users' => $users]);
+}
+```
+
+### Cache Invalidation
+
+```php
+public function update(Request $request, $id): Response
+{
+    $user = User::find($id);
+    $user->update($request->all());
+
+    // Clear cache
+    cache()->forget('users:all');
+    cache()->forget("user:{$id}");
+
+    return $this->redirect('/users');
+}
+```
+
+## Event Examples
+
+### User Registration Event
+
+```php
+// Dispatch event
+$user = User::create($request->all());
+event(new UserCreated($user));
+
+// Listen to event
+$events->listen(UserCreated::class, function($payload, $event) {
+    if ($payload instanceof UserCreated) {
+        // Send welcome email
+        mail()->sendView(
+            $payload->user->email,
+            'Welcome!',
+            'emails.welcome',
+            ['user' => $payload->user]
+        );
+    }
+});
+```
+
+## Mail Examples
+
+### Welcome Email
+
+```php
+public function register(Request $request): Response
+{
+    $user = User::create($request->validated());
+
+    mail()->sendView(
+        $user->email,
+        'Welcome to Our Platform!',
+        'emails.welcome',
+        ['name' => $user->name]
+    );
+
+    return $this->redirect('/login');
+}
+```
+
+## Session Examples
+
+### Flash Messages
+
+```php
+// Set flash message
+session()->set('flash_message', 'User created successfully!');
+
+// Display flash message
+if (session()->has('flash_message')) {
+    $message = session()->get('flash_message');
+    session()->forget('flash_message');
+    echo $message;
+}
+```
+
+## Storage Examples
+
+### File Upload
+
+```php
+public function upload(Request $request): Response
+{
+    $file = $request->file('image');
+    $path = 'uploads/' . uniqid() . '.' . $file->getExtension();
+
+    storage()->disk('public')->put($path, file_get_contents($file->getPathname()));
+
+    $url = storage()->disk('public')->url($path);
+
+    return response()->json(['url' => $url]);
+}
+```
+
+## Logging Examples
+
+### User Actions
+
+```php
+public function login(Request $request): Response
+{
+    logger()->info('User logged in', [
+        'user_id' => $user->id,
+        'ip' => $request->ip(),
+    ]);
+
+    return $this->redirect('/dashboard');
+}
+```
+
+## Validation Examples
+
+### FormRequest Validation
+
+```php
+class StoreUserRequest extends FormRequest
+{
+    public function rules(): array
+    {
+        return [
+            'name' => 'required|min:3|max:255',
+            'email' => 'required|email|unique:users,email',
+            'password' => 'required|min:8|confirmed',
+        ];
+    }
+}
+
+// Use in controller
+public function store(StoreUserRequest $request): Response
+{
+    $user = User::create($request->validated());
+    return response()->json($user);
+}
+```
+
+## Module Examples
+
+### Module Routes
+
+```php
+// modules/blog-module/routes/web.php
+$router->get('/posts', [PostController::class, 'index']);
+// Accessible at: /modules/blog-module/posts
+```
+
+## API Resource Examples
+
+### User Resource
+
+```php
+class UserResource extends Resource
+{
+    public function toArray(): array
+    {
+        return [
+            'id' => $this->get('id'),
+            'name' => $this->get('name'),
+            'email' => $this->get('email'),
+        ];
+    }
+}
+
+// Use in controller
+public function show($id): Response
+{
+    $user = User::find($id);
+    return response()->json(UserResource::make($user));
+}
+```
+
 ---
 
 These examples demonstrate common patterns in IsekaiPHP. For more details, refer to the specific documentation pages.

@@ -352,6 +352,207 @@ The command tries to detect table names from migration names:
 ✓ Migration created: database/migrations/2024_01_01_120000_create_posts_table.php
 ```
 
+### Make Request
+
+Create a new form request class:
+
+```bash
+php isekai make:request StoreUserRequest
+```
+
+This creates `src/Http/Requests/StoreUserRequest.php` with validation rules.
+
+**Example output:**
+```
+✓ Request created: src/Http/Requests/StoreUserRequest.php
+```
+
+### Make Event
+
+Create a new event class:
+
+```bash
+php isekai make:event UserCreated
+```
+
+This creates `src/Events/UserCreated.php`.
+
+**Example output:**
+```
+✓ Event created: src/Events/UserCreated.php
+```
+
+### Make Listener
+
+Create a new event listener class:
+
+```bash
+php isekai make:listener SendWelcomeEmail
+```
+
+This creates `src/Events/Listeners/SendWelcomeEmail.php`.
+
+**Example output:**
+```
+✓ Listener created: src/Events/Listeners/SendWelcomeEmail.php
+```
+
+## Module Commands
+
+### Module Make
+
+Create a new module:
+
+```bash
+php isekai module:make blog-module
+```
+
+This creates a complete module structure in `modules/blog-module/` with:
+- `module.json` manifest file
+- `src/Module.php` base module class
+- `src/ServiceProvider.php` service provider
+- `routes/web.php` and `routes/api.php` route files
+- `views/`, `migrations/`, `config/`, `assets/` directories
+- `composer.json` for module dependencies
+
+**Example output:**
+```
+✓ Module created: modules/blog-module/
+  Use 'php isekai module:install blog-module' to install dependencies.
+  Use 'php isekai module:publish blog-module' to publish assets.
+```
+
+### Module List
+
+List all installed modules:
+
+```bash
+php isekai module:list
+```
+
+Shows:
+- Module name and display name
+- Version
+- Status (enabled/disabled)
+- Dependencies
+
+**Example output:**
+```
+Installed Modules:
+  test-module (TestModule Module) v1.0.0 - Enabled
+    Dependencies: None
+  mail-module (MailModule Module) v1.0.0 - Enabled
+    Dependencies: None
+```
+
+### Module Enable
+
+Enable a module:
+
+```bash
+php isekai module:enable test-module
+```
+
+Updates `config/modules.php` to remove the module from the disabled list.
+
+### Module Disable
+
+Disable a module:
+
+```bash
+php isekai module:disable test-module
+```
+
+Adds the module to the disabled list in `config/modules.php`.
+
+### Module Install
+
+Install a module's Composer dependencies:
+
+```bash
+php isekai module:install test-module
+```
+
+Runs `composer install` in the module's directory.
+
+### Module Install All
+
+Install dependencies for all modules:
+
+```bash
+php isekai module:install-all
+```
+
+Loops through all modules and installs their dependencies.
+
+### Module Publish
+
+Publish a module's assets to the public directory:
+
+```bash
+php isekai module:publish test-module
+```
+
+Copies assets from `modules/test-module/assets/` to `public/modules/test-module/`.
+
+**Options:**
+
+- `--force` - Force republish even if assets already exist
+
+**Example:**
+
+```bash
+php isekai module:publish test-module --force
+```
+
+### Module Publish All
+
+Publish assets for all modules:
+
+```bash
+php isekai module:publish-all
+```
+
+**Options:**
+
+- `--force` - Force republish for all modules
+
+## Utility Commands
+
+### Cache Clear
+
+Clear the application cache:
+
+```bash
+php isekai cache:clear
+```
+
+Clears all cached data from the default cache driver.
+
+**Example output:**
+```
+✓ Cache cleared successfully.
+```
+
+### Route List
+
+List all registered routes:
+
+```bash
+php isekai route:list
+```
+
+Displays all routes with their HTTP methods, URIs, and controller actions.
+
+**Example output:**
+```
+Method   URI                    Action
+GET      /                      HomeController@index
+GET      /login                 AuthController@showLogin
+POST     /login                 AuthController@login
+...
+```
+
 ## Stubs
 
 Make commands use stub files from the `stubs/` directory:

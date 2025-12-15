@@ -9,7 +9,13 @@ Configuration files are stored in the `config/` directory:
 ```
 config/
 ├── app.php          # Application settings
-└── database.php     # Database settings
+├── database.php     # Database settings
+├── cache.php        # Cache configuration
+├── logging.php      # Logging configuration
+├── mail.php         # Mail configuration
+├── modules.php      # Module system configuration
+├── session.php      # Session configuration
+└── storage.php      # Storage configuration
 ```
 
 ## Application Configuration
@@ -240,6 +246,45 @@ MAIL_PORT=2525
 MAIL_USERNAME=your_username
 MAIL_PASSWORD=your_password
 ```
+
+## Cache Configuration
+
+Cache settings are in `config/cache.php`. See [Cache](Cache) documentation.
+
+## Logging Configuration
+
+Logging settings are in `config/logging.php`. See [Logging](Logging) documentation.
+
+## Mail Configuration
+
+Mail settings are in `config/mail.php`. See [Mail](Mail) documentation.
+
+## Modules Configuration
+
+Module system settings are in `config/modules.php`:
+
+```php
+return [
+    'route_prefix' => 'modules',
+    'disabled' => [],
+    'auto_install_dependencies' => true,
+];
+```
+
+**Options:**
+- **route_prefix** - Prefix for module routes (default: `modules`)
+- **disabled** - Array of disabled module names
+- **auto_install_dependencies** - Automatically install module dependencies (default: `true`)
+
+See [Modules](Modules) documentation.
+
+## Session Configuration
+
+Session settings are in `config/session.php`. See [Session](Session) documentation.
+
+## Storage Configuration
+
+Storage settings are in `config/storage.php`. See [Storage](Storage) documentation.
 
 ## Configuration Caching
 

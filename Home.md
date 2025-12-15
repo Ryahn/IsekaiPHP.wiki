@@ -6,6 +6,7 @@ Welcome to the IsekaiPHP wiki! IsekaiPHP is a lightweight, Laravel-inspired micr
 
 IsekaiPHP provides a clean, simple foundation for building PHP applications with:
 
+- **Module system** - Comprehensive modular architecture for extending functionality
 - **Simple authentication system** - User login/logout with session management
 - **CSRF protection** - Built-in CSRF middleware for form security
 - **Blade templating** - Laravel's powerful Blade templating engine
@@ -15,6 +16,14 @@ IsekaiPHP provides a clean, simple foundation for building PHP applications with
 - **Controller-based architecture** - Clean separation of concerns
 - **Middleware support** - Flexible middleware system
 - **Route groups and prefixes** - Organized route definitions
+- **Cache system** - Multiple cache drivers (file, array, redis)
+- **Event system** - Publish/subscribe event dispatcher
+- **Mail system** - Multiple mail drivers (SMTP, Mailgun, SendGrid)
+- **Session management** - Multiple session drivers (file, database, cookie)
+- **Storage abstraction** - File storage with local and S3 drivers
+- **Logging system** - PSR-3 compatible logging with multiple channels
+- **Validation system** - FormRequest and Validator classes
+- **API Resources** - Transform data for API responses
 
 ## Quick Navigation
 
@@ -23,17 +32,27 @@ IsekaiPHP provides a clean, simple foundation for building PHP applications with
 
 ### Core Concepts
 - **[Architecture](Architecture)** - Framework structure, dependency injection, and core concepts
+- **[Modules](Modules)** - Module system, creating modules, and module management
 - **[Routing](Routing)** - Route definitions, parameters, groups, and middleware
 - **[Controllers](Controllers)** - Controller usage and best practices
 - **[Middleware](Middleware)** - Creating and using middleware (CSRF, Auth)
+- **[Validation](Validation)** - FormRequest validation and Validator usage
 
 ### Data & Views
 - **[Database](Database)** - Database configuration, migrations, and Eloquent ORM
 - **[Views](Views)** - Blade templating, layouts, and rendering
 - **[Authentication](Authentication)** - User authentication, login/logout, sessions
 
+### Framework Services
+- **[Cache](Cache)** - Cache system with multiple drivers
+- **[Events](Events)** - Event dispatcher and event-driven programming
+- **[Mail](Mail)** - Mail system with multiple drivers
+- **[Session](Session)** - Session management with multiple drivers
+- **[Storage](Storage)** - File storage abstraction with local and S3 drivers
+- **[Logging](Logging)** - PSR-3 compatible logging system
+
 ### Tools & Configuration
-- **[CLI Commands](CLI-Commands)** - IsekaiPHP CLI tool commands (migrate, make:*, etc.)
+- **[CLI Commands](CLI-Commands)** - IsekaiPHP CLI tool commands (migrate, make:*, module:*, etc.)
 - **[Frontend Assets](Frontend-Assets)** - Vite asset management and SCSS compilation
 - **[Configuration](Configuration)** - Config files, environment variables, and settings
 
