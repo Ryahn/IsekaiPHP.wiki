@@ -72,6 +72,45 @@ APP_KEY=base64:abc123def456...
 ✓ Added to .env file
 ```
 
+## Development Server
+
+### Serve
+
+Start the PHP development server:
+
+```bash
+php isekai serve
+```
+
+**Options:**
+
+- `--host=<host>` - Specify the host (default: `127.0.0.1`)
+- `--port=<port>` - Specify the port (default: `8000`)
+
+**Examples:**
+
+```bash
+# Start on default host and port
+php isekai serve
+
+# Start on specific host
+php isekai serve --host=0.0.0.0
+
+# Start on specific port
+php isekai serve --port=8080
+
+# Start on specific host and port
+php isekai serve --host=0.0.0.0 --port=8080
+```
+
+This command:
+- Starts PHP's built-in development server
+- Uses `public/` as the document root
+- Automatically routes requests through `public/index.php`
+- Accessible at `http://127.0.0.1:8000` by default
+
+**Note:** This is for development only. Use a proper web server (Nginx, Apache) in production.
+
 ## Make Commands
 
 The make commands help you quickly generate boilerplate code.
@@ -96,9 +135,35 @@ php isekai make:controller Admin/UserController
 
 This creates `src/Http/Controllers/Admin/UserController.php` with the proper namespace.
 
+**Options:**
+
+- `-m` or `--model=NAME` - Also create a model
+- `-d` or `--migration=NAME` - Also create a migration
+
+**Examples:**
+
+```bash
+# Create controller only
+php isekai make:controller UserController
+
+# Create controller and model
+php isekai make:controller UserController -m
+
+# Create controller with custom model name
+php isekai make:controller UserController --model=Account
+
+# Create controller and migration
+php isekai make:controller UserController -d
+
+# Create controller, model, and migration
+php isekai make:controller UserController -m -d
+```
+
 **Example output:**
 ```
 ✓ Controller created: src/Http/Controllers/UserController.php
+✓ Model created: src/Models/User.php
+✓ Migration created: database/migrations/2024_01_01_120000_create_users_table.php
 ```
 
 ### Make Model
@@ -116,9 +181,35 @@ This creates `src/Models/Post.php` with:
 - Hidden array
 - Timestamps casts
 
+**Options:**
+
+- `-c` or `--controller=NAME` - Also create a controller
+- `-m` or `--migration=NAME` - Also create a migration
+
+**Examples:**
+
+```bash
+# Create model only
+php isekai make:model Post
+
+# Create model and controller
+php isekai make:model Post -c
+
+# Create model with custom controller name
+php isekai make:model Post --controller=BlogController
+
+# Create model and migration
+php isekai make:model Post -m
+
+# Create model, controller, and migration
+php isekai make:model Post -c -m
+```
+
 **Example output:**
 ```
 ✓ Model created: src/Models/Post.php
+✓ Controller created: src/Http/Controllers/PostController.php
+✓ Migration created: database/migrations/2024_01_01_120000_create_posts_table.php
 ```
 
 ### Make Middleware
